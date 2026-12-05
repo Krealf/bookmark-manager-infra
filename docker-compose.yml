@@ -29,7 +29,7 @@ services:
     expose:
       - "5000"
     environment:
-      PORT: ${BACKEND_PORT}
+      PORT: "5000"
       MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongodb:27017/${MONGO_DB_NAME}?authSource=admin
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
