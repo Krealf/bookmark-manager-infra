@@ -1,6 +1,8 @@
 # Bookmark Manager
 
-Полнофункциональный Full-stack сервис для сохранения, структурирования и быстрого поиска закладок с автоматическим парсингом OpenGraph-метаданных.
+**[Открыть демо на bookmarks.krealf.com](https://bookmarks.krealf.com/)**
+
+Сервис для хранения закладок. Ищите ссылки по названию, описанию или URL, фильтруйте их по тегам, закрепляйте избранное и переносите прочитанное в архив.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
@@ -15,8 +17,8 @@
 
 Проект организован по мульти-репозиторной схеме с оркестрацией через Docker Compose и Git Submodules:
 
-- **Frontend Client:** [bookmark-manager-fe](https://github.com/Krealf/bookmark-manager-fe.git) — React, TypeScript, Redux Toolkit, Vite, Nginx.
-- **Backend API:** [bookmark-manager-be](https://github.com/Krealf/bookmark-manager-be.git) — Node.js, Express, TypeScript, Mongoose, JWT Auth.
+- **Frontend Client:** [bookmark-manager-fe](https://github.com/Krealf/bookmark-manager-fe) — React, TypeScript, Redux Toolkit, Vite, Nginx.
+- **Backend API:** [bookmark-manager-be](https://github.com/Krealf/bookmark-manager-be) — Node.js, Express, TypeScript, Mongoose, JWT Auth.
 - **Database:** MongoDB 8.0 с изолированным томом для персистентного хранения.
 
 ---
@@ -50,8 +52,9 @@ MONGODB_PORT=27017
 
 # Backend
 BACKEND_PORT=5000
-JWT_ACCESS_SECRET=your_super_secret_access_jwt_key_here
-JWT_REFRESH_SECRET=your_super_secret_refresh_jwt_key_here
+# Для каждого токена сгенерируйте отдельный случайный ключ.
+JWT_ACCESS_SECRET=replace_with_access_secret
+JWT_REFRESH_SECRET=replace_with_refresh_secret
 CORS_ORIGIN="http://localhost:3000"
 
 # Frontend
