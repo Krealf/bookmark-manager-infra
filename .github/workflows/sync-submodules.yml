@@ -1,0 +1,50 @@
+name: Sync submodules
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-submodules
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Pin both public main branches without running application code
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in frontend backend; do
+            url=$(git config -f .gitmodules "submodule.$path.url")
+            sha=$(git ls-remote --exit-code "$url" refs/heads/main | cut -f1)
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+            git update-index --cacheinfo "160000,$sha,$path"
+          done
+          git diff --cached --submodule=short
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'chore: sync frontend and backend submodules'
+          fi
+
+      - name: Open or refresh a single deployment PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+        with:
+          base: main
+          branch: automation/sync-submodules
+          title: 'chore: sync Bookmark Manager submodules'
+          body: |
+            Updates the pinned commits from the frontend and backend main branches.
+            Review the submodule diffs before merging. Merging triggers Coolify.
