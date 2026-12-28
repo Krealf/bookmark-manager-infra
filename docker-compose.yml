@@ -3,16 +3,16 @@ services:
     image: mongo:8
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
-      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-master}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-bookmark}
     volumes:
       - mongodb_data:/data/db
     healthcheck:
       test: [
         "CMD", "mongosh","--quiet",
-        "-u", "${MONGO_USER}",
-        "-p", "${MONGO_PASSWORD}",
+        "-u", "${MONGO_USER:-master}",
+        "-p", "${MONGO_PASSWORD:?Set MONGO_PASSWORD}",
         "--authenticationDatabase", "admin",
         "--eval", "db.runCommand('ping').ok"
       ]
@@ -30,10 +30,10 @@ services:
       - "5000"
     environment:
       PORT: "5000"
-      MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongodb:27017/${MONGO_DB_NAME}?authSource=admin
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
-      CORS_ORIGIN: ${CORS_ORIGIN}
+      MONGO_URI: mongodb://${MONGO_USER:-master}:${MONGO_PASSWORD:?Set MONGO_PASSWORD}@mongodb:27017/${MONGO_DB_NAME:-bookmark}?authSource=admin
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set JWT_REFRESH_SECRET}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://bookmarks.krealf.com}
     depends_on:
       mongodb:
         condition: service_healthy
